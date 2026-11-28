@@ -5,7 +5,8 @@
 
   imagen:     ruta de la foto o poster (por ejemplo "img/jengibre-royal.jpg"). Si se deja vacía,
               la página dibuja una etiqueta provisional con el color de la galleta.
-  color:      color de la esfera de esa galleta en el árbol y de su etiqueta.
+  fondo:      fondo detrás de la foto, como en los pósters (por ejemplo "img/fondos/nevado.jpg"). Sin fondo va el crema.
+  color:      color de la galleta en el árbol y de su etiqueta.
   precio:     precio en bolsa. caja: lo que suma si la quieren en caja de regalo.
   opciones:   lo que elige el cliente (masa, relleno, sabor) y cuánto suma cada opción.
   pieza:      precio por galleta dentro de la caja surtida. arma: mínimo, máximo y la caja de muestra.
@@ -112,6 +113,7 @@ window.SNL = {
       "descripcion": "Galleta suave de jengibre con canela, clavo, nuez moscada, miel y azúcar mascabado, decorada a mano con royal icing.",
       "cuidados": "Sin conservadores: guárdalas en un lugar fresco y seco y disfrútalas en los primeros días.",
       "imagen": "img/jengibre-royal.webp",
+      "fondo": "img/fondos/nevado.jpg",
       "caja": 20,
       "pieza": 13
     },
@@ -139,6 +141,7 @@ window.SNL = {
       "icono": "redonda",
       "descripcion": "Galleta suave hecha con mantequilla de verdad, terminada con chocolate semiamargo o un toque de azúcar glas.",
       "imagen": "img/danesas.webp",
+      "fondo": "img/fondos/sueter.jpg",
       "caja": 20,
       "pieza": 13
     },
@@ -153,6 +156,7 @@ window.SNL = {
       "descripcion": "Galleta de mantequilla y almendra rellena de mermelada, espolvoreada con azúcar glas.",
       "alergenos": "Contiene almendra.",
       "imagen": "img/linzer.webp",
+      "fondo": "img/fondos/pino.jpg",
       "caja": 20,
       "pieza": 17
     },
@@ -187,7 +191,7 @@ window.SNL = {
       "soloCaja": true,
       "color": "#9c2a2a",
       "icono": "saco",
-      "descripcion": "Nuestro calendario de adviento: 24 cajitas hexagonales para abrir una cada día hasta Navidad. Lo que trae cada una es sorpresa, y en una viene una galleta exclusiva que solo sale aquí.",
+      "descripcion": "Nuestro calendario de adviento: 12 cajitas hexagonales para abrir una cada día en los 12 días antes de Navidad. Lo que trae cada una es sorpresa, y en una viene una galleta exclusiva que solo sale aquí.",
       "alergenos": "Contiene almendra.",
       "imagen": ""
     },
@@ -201,6 +205,7 @@ window.SNL = {
       "icono": "chispas",
       "descripcion": "Galletas de chispas de chocolate, crujientes por fuera y suaves por dentro, con mantequilla dorada, chocolate semiamargo y un toque de sal kosher.",
       "imagen": "img/favoritas.webp",
+      "fondo": "img/fondos/galletitas.jpg",
       "caja": 20
     },
     {
@@ -213,6 +218,7 @@ window.SNL = {
       "icono": "redonda",
       "descripcion": "Galleta de canela y azúcar con mantequilla de verdad y cremor tártaro: crujiente por fuera, suave por dentro.",
       "imagen": "img/snickerdoodle.webp",
+      "fondo": "img/fondos/bola.jpg",
       "caja": 20,
       "pieza": 16
     },
@@ -226,6 +232,7 @@ window.SNL = {
       "icono": "redonda",
       "descripcion": "Nuestra crinkle verde de siempre: suave por dentro, cuarteada por fuera y revolcada en azúcar glass.",
       "imagen": "img/grinch.webp",
+      "fondo": "img/fondos/crinkle.jpg",
       "caja": 20,
       "pieza": 14
     },
@@ -241,7 +248,7 @@ window.SNL = {
       "icono": "thumb",
       "descripcion": "Galletita de mantequilla, clásica o de chocolate, con el centro relleno de eggnog o de chocolate. El eggnog es casero y sin alcohol.",
       "cuidados": "Las de eggnog van al refri: disfrútalas en 3 días.",
-      "imagen": "",
+      "imagen": "img/thumbprint.jpg",
       "opciones": [
         {
           "id": "base",
@@ -292,7 +299,7 @@ window.SNL = {
       "color": "#c2185b",
       "icono": "espiral",
       "descripcion": "Galleta de mantequilla con mermelada casera de ponche: tejocote, guayaba, manzana, piloncillo y canela.",
-      "imagen": "",
+      "imagen": "img/ponche.jpg",
       "caja": 20,
       "pieza": 21
     },
@@ -325,6 +332,21 @@ window.SNL = {
       "imagen": "",
       "caja": 20,
       "pieza": 17
+    },
+    {
+      "id": "abuelita",
+      "nombre": "Chocolate Abuelita con malvaviscos",
+      "corto": "Abuelita con malvaviscos",
+      "piezas": 6,
+      "precio": 145,
+      "etiqueta": "Santa Lab",
+      "lab": true,
+      "color": "#6b3a26",
+      "icono": "malvavisco",
+      "descripcion": "Galleta suave de chocolate con canela y chocolate Abuelita, revolcada en azúcar con canela y con mini malvaviscos encima, como una taza de chocolate caliente.",
+      "imagen": "",
+      "caja": 20,
+      "pieza": 32
     }
   ]
 };

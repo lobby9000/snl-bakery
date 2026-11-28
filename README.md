@@ -2,7 +2,7 @@
 
 **En línea:** https://lobby9000.github.io/snl-bakery/
 
-Página estática con el catálogo navideño de Sundae, Nimue & Lana's Bakery. Muestra la sala con el árbol en 3D (cada esfera es una galleta), el catálogo completo con Santa Lab, la caja De todo un poco que arma el cliente, el calendario de adviento El Saco de Santa, un calendario de entregas y un carrito que arma el pedido y lo abre en WhatsApp. No cobra en línea: los pagos siguen siendo en efectivo o por transferencia, con un anticipo mínimo de 70%.
+Página estática con el catálogo navideño de Sundae, Nimue & Lana's Bakery. Muestra la sala con el árbol en 3D (cada adorno es una galleta low poly del catálogo: si la tocan se cae y Nimue la saca de la pantalla), el catálogo completo con Santa Lab, la caja De todo un poco que arma el cliente, el calendario de adviento El Saco de Santa, un calendario de entregas y un carrito que arma el pedido y lo abre en WhatsApp. No cobra en línea: los pagos siguen siendo en efectivo o por transferencia, con un anticipo mínimo de 70%.
 
 ## Qué hay en la carpeta
 
@@ -18,12 +18,14 @@ Página estática con el catálogo navideño de Sundae, Nimue & Lana's Bakery. M
 
 ## Cambiar precios, textos o fotos
 
-Todo vive en `catalogo.js`. Cada producto tiene `precio` (en bolsa), `piezas`, `descripcion` y `color` (el color de su esfera en el árbol). Además:
+Todo vive en `catalogo.js`. Cada producto tiene `precio` (en bolsa), `piezas`, `descripcion` y `color` (el color de su etiqueta y de algunas galletas del árbol). Además:
 
 - `caja`: lo que suma si la quieren en caja de regalo. Si no lo tiene, solo se vende en bolsa.
 - `soloCaja: true`: solo se vende en su caja, sin opción de bolsa (como El Saco de Santa). La tarjeta dice "piezas en caja".
 - `opciones`: lo que elige el cliente, como la masa o el relleno de las thumbprint, con lo que suma cada opción (`extra`).
-- `lab: true`: sale en la sección Santa Lab y su esfera en el árbol es una gota con punta dorada.
+- `lab: true`: sale en la sección Santa Lab y su galleta cuelga un poco más chica en el árbol.
+- `fondo`: el fondo de su póster detrás de la foto recortada (por ejemplo `img/fondos/nevado.jpg`). Sin fondo va el crema.
+- `icono`: qué galleta se dibuja en el árbol y en la etiqueta cuando no hay foto (hombre, kit, redonda, linzer, chispas, caja, saco, thumb, espiral, oso, malvavisco).
 - `pieza`: precio por galleta dentro de De todo un poco, la caja que arma el cliente. Esa caja tiene `arma` con el mínimo, el máximo y la caja de muestra. Las de Santa Lab también pueden entrar.
 - Los productos pausados en la workstation no salen en el catálogo hasta que los vuelvan a prender.
 

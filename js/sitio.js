@@ -128,14 +128,26 @@
     oso: '<g fill="#fbf3e2"><circle cx="33" cy="36" r="9"/><circle cx="67" cy="36" r="9"/><circle cx="50" cy="55" r="23"/></g><g fill="VAR"><circle cx="33" cy="36" r="4.4"/><circle cx="67" cy="36" r="4.4"/><circle cx="42" cy="51" r="2.6"/><circle cx="58" cy="51" r="2.6"/><ellipse cx="50" cy="61" rx="4" ry="3"/></g><ellipse cx="50" cy="64" rx="9.5" ry="7.5" fill="VAR" opacity=".22"/>',
     espiral: '<circle cx="50" cy="52" r="27" fill="#fbf3e2"/><path d="M53 53L53 54L53 54L52 55L52 56L51 57L50 57L48 58L47 57L46 57L44 56L43 55L42 53L42 52L41 50L42 48L43 46L44 44L46 42L48 41L50 41L53 41L55 41L58 42L60 44L62 46L64 49L64 52L64 55L64 58L62 62L60 64L58 67L54 68L50 69L47 69L43 69L39 67L36 65L33 61L31 57L30 53L29 48L30 44L32 39" fill="none" stroke="VAR" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>',
     saco: '<path d="M30 50c-7 11-9 23-4 30 6 6 42 6 48 0 5-7 3-19-4-30-6-5-34-5-40 0z" fill="#fbf3e2"/><path d="M40 46c-2-6 0-11 10-11s12 5 10 11" fill="#fbf3e2"/><path d="M37 47c7 3 19 3 26 0" fill="none" stroke="VAR" stroke-width="3.4" stroke-linecap="round"/><path d="M50 47l-9 10M50 47l9 10" stroke="VAR" stroke-width="3" stroke-linecap="round"/><rect x="43" y="62" width="14" height="11" rx="1.6" fill="VAR"/><rect x="48.6" y="62" width="2.8" height="11" fill="#fbf3e2"/><rect x="43" y="66.2" width="14" height="2.6" fill="#fbf3e2"/>',
+    malvavisco: '<circle cx="50" cy="52" r="27" fill="#fbf3e2"/><circle cx="50" cy="52" r="21" fill="VAR"/><g fill="#fbf3e2"><rect x="36" y="40" width="9" height="9" rx="2.6" transform="rotate(-12 40.5 44.5)"/><rect x="53" y="37" width="9" height="9" rx="2.6" transform="rotate(14 57.5 41.5)"/><rect x="45" y="52" width="9" height="9" rx="2.6" transform="rotate(8 49.5 56.5)"/><rect x="58" y="53" width="8" height="8" rx="2.4" transform="rotate(-20 62 57)"/><rect x="35" y="56" width="8" height="8" rx="2.4"/></g><g fill="#f1d9a8"><circle cx="44" cy="68" r="1.5"/><circle cx="58" cy="68" r="1.5"/><circle cx="67" cy="47" r="1.5"/><circle cx="33" cy="49" r="1.5"/></g>',
   };
   const luz = (hex) => { const n = parseInt((hex || '#000').slice(1), 16); return (((n >> 16) & 255) * 0.299 + ((n >> 8) & 255) * 0.587 + (n & 255) * 0.114) / 255; };
+  // el nombre del cartel: si es largo, más chico y en dos renglones para que no se salga del marco
+  const rotulo = (texto) => {
+    const t = String(texto).replace(/[<&"]/g, '');
+    const linea = (x, y, fs) => '<text x="50" y="' + y + '" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="' + fs + '" font-weight="700" fill="#1d3a2a">' + x + '</text>';
+    if (t.length <= 15) return linea(t, 104, 9.5);
+    const pal = t.split(' ');
+    let mejor = [t, ''], dif = Infinity;
+    for (let i = 1; i < pal.length; i++) { const a = pal.slice(0, i).join(' '), b = pal.slice(i).join(' '), d = Math.abs(a.length - b.length); if (d < dif) { dif = d; mejor = [a, b]; } }
+    const fs = Math.min(9, 132 / Math.max(mejor[0].length, mejor[1].length));
+    return mejor[1] ? linea(mejor[0], 97.5, fs) + linea(mejor[1], 106.5, fs) : linea(t, 104, Math.min(9.5, 150 / t.length));
+  };
   const etiqueta = (p) => {
     const c = p.color || '#b3261e', clara = luz(c) > 0.78;
     const ic = (iconos[p.icono] || iconos.redonda).replace(/VAR/g, clara ? '#a8742f' : c);
     return '<svg viewBox="0 0 100 125" role="img" aria-label="' + p.nombre.replace(/"/g, '') + '"><rect width="100" height="125" fill="#efe2c6"/><rect x="5" y="5" width="90" height="115" rx="4" fill="none" stroke="#b8893b" stroke-width="1"/>' +
       '<circle cx="50" cy="52" r="38" fill="' + c + '"' + (clara ? ' stroke="#b8893b" stroke-width="1.6"' : '') + '/><circle cx="38" cy="38" r="9" fill="#ffffff" opacity=".18"/>' + ic.replace(/#fbf3e2/g, clara ? '#fffaf0' : '#fbf3e2') +
-      '<text x="50" y="104" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="9.5" font-weight="700" fill="#1d3a2a">' + (p.corto || p.nombre).replace(/</g, '') + '</text>' +
+      rotulo(p.corto || p.nombre) +
       '<text class="prox" x="50" y="115" text-anchor="middle" font-family="Lora, Georgia, serif" font-size="5.6" fill="#5c4737">foto próximamente</text></svg>';
   };
 
@@ -188,6 +200,10 @@
     const art = nodo('article', { class: 'tarjeta' + (p.lab ? ' de-lab' : '') + (p.arma ? ' ancha' : ''), id: 'p-' + p.id });
     art.style.setProperty('--c', p.color || '#b3261e');
     const foto = nodo('div', { class: 'foto' });
+    if (p.fondo && p.imagen) { // el fondo de su póster detrás de la galleta recortada
+      foto.classList.add('con-fondo');
+      foto.style.backgroundImage = 'url("' + String(p.fondo).replace(/["\\]/g, '') + '")';
+    }
     if (p.imagen) {
       const img = nodo('img', { src: p.imagen, alt: p.nombre, loading: 'lazy' });
       if (/\.(webp|png)$/i.test(p.imagen)) img.classList.add('recorte'); // foto recortada sobre fondo transparente
