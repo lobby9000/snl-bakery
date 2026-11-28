@@ -14,7 +14,7 @@ Página estática con el catálogo navideño de Sundae, Nimue & Lana's Bakery. M
 | `js/sitio.js` | Catálogo, caja surtida, calendario, carrito y mensaje de WhatsApp. |
 | `js/escena.js` | La sala en 3D (árbol, focos, tren, chimenea, ventana y gatos). |
 | `vendor/three.module.min.js` | three.js 0.170.0, la librería del 3D (licencia MIT en `vendor/THREE-LICENSE.txt`). |
-| `img/` | Aquí van las fotos o carteles de cada galleta y el ícono de la pestaña. |
+| `img/` | Aquí van las fotos o carteles de cada galleta y el ícono de la pestaña. El logo está en `logo.svg` (tarjeta de bienvenida) y en `logo-chico.svg`, con trazos más gruesos para la barra de arriba. `logo-og.png` es la imagen que sale cuando comparten el link por WhatsApp o redes. |
 
 ## Cambiar precios, textos o fotos
 
