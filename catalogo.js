@@ -1,7 +1,7 @@
 /*
   Catálogo de SNL's Bakery.
   Aquí se cambian precios, textos, fotos y datos de contacto. La página se arma sola con esto.
-  Generado desde la workstation el martes, 24 de noviembre.
+  Generado desde la workstation el sábado, 28 de noviembre.
 
   imagen:     ruta de la foto o poster (por ejemplo "img/jengibre-royal.jpg"). Si se deja vacía,
               la página dibuja una etiqueta provisional con el color de la galleta.
@@ -103,7 +103,7 @@ window.SNL = {
     {
       "id": "jengibre-royal",
       "nombre": "Muñecos de jengibre con royal icing",
-      "corto": "Jengibre artesanal",
+      "corto": "Muñecos de jengibre",
       "piezas": 12,
       "precio": 180,
       "etiqueta": "Artesanal",
@@ -111,21 +111,9 @@ window.SNL = {
       "icono": "hombre",
       "descripcion": "Galleta suave de jengibre con canela, clavo, nuez moscada, miel y azúcar mascabado, decorada a mano con royal icing.",
       "cuidados": "Sin conservadores: guárdalas en un lugar fresco y seco y disfrútalas en los primeros días.",
-      "imagen": "",
+      "imagen": "img/jengibre-royal.webp",
       "caja": 20,
       "pieza": 13
-    },
-    {
-      "id": "jengibre-clasica",
-      "nombre": "Muñecos de jengibre con glaseado sencillo",
-      "corto": "Jengibre clásica",
-      "piezas": 12,
-      "precio": 130,
-      "color": "#e0a526",
-      "icono": "hombre",
-      "descripcion": "La misma galleta de jengibre, decorada con un glaseado sencillo que aguanta más días.",
-      "imagen": "",
-      "caja": 20
     },
     {
       "id": "kit-jengibre",
@@ -136,20 +124,21 @@ window.SNL = {
       "etiqueta": "Nuevo",
       "color": "#2f6fd6",
       "icono": "kit",
-      "descripcion": "12 muñecos de jengibre sin decorar, tubo de glaseado y chispitas de colores para decorarlos en familia.",
+      "descripcion": "12 muñecos de jengibre sin decorar, royal icing hecho en casa en mangas y chispitas de colores para decorarlos en familia.",
+      "cuidados": "Guarda las mangas de royal icing en el refri y úsalas en los primeros días.",
       "imagen": "",
       "caja": 20
     },
     {
       "id": "mantequilla",
-      "nombre": "Galletas de mantequilla",
-      "corto": "Mantequilla",
+      "nombre": "Danesas",
+      "corto": "Danesas",
       "piezas": 20,
       "precio": 170,
       "color": "#f2e4c4",
       "icono": "redonda",
-      "descripcion": "Galleta danesa suave hecha con mantequilla de verdad, terminada con chocolate semiamargo o un toque de azúcar glas.",
-      "imagen": "",
+      "descripcion": "Galleta suave hecha con mantequilla de verdad, terminada con chocolate semiamargo o un toque de azúcar glas.",
+      "imagen": "img/danesas.webp",
       "caja": 20,
       "pieza": 13
     },
@@ -163,20 +152,20 @@ window.SNL = {
       "icono": "linzer",
       "descripcion": "Galleta de mantequilla y almendra rellena de mermelada, espolvoreada con azúcar glas.",
       "alergenos": "Contiene almendra.",
-      "imagen": "",
+      "imagen": "img/linzer.webp",
       "caja": 20,
       "pieza": 17
     },
     {
       "id": "surtida",
-      "nombre": "Caja surtida navideña: ármala tú",
-      "corto": "Caja surtida",
+      "nombre": "De todo un poco",
+      "corto": "De todo un poco",
       "precio": 258,
       "etiqueta": "Para regalar",
       "color": "#2e7d32",
       "icono": "caja",
-      "descripcion": "Elige de 12 a 24 galletas y combínalas como quieras. Va en caja de regalo con papel, estambre y sticker.",
-      "alergenos": "Contiene almendra.",
+      "descripcion": "Elige de 12 a 24 galletas y combínalas como quieras.",
+      "alergenos": "Contiene almendra si eliges linzer.",
       "imagen": "",
       "arma": {
         "min": 12,
@@ -189,15 +178,29 @@ window.SNL = {
       }
     },
     {
+      "id": "saco-santa",
+      "nombre": "El Saco de Santa",
+      "corto": "Saco de Santa",
+      "piezas": 47,
+      "precio": 1190,
+      "etiqueta": "Adviento",
+      "soloCaja": true,
+      "color": "#9c2a2a",
+      "icono": "saco",
+      "descripcion": "Nuestro calendario de adviento: 24 cajitas hexagonales para abrir una cada día hasta Navidad. Lo que trae cada una es sorpresa, y en una viene una galleta exclusiva que solo sale aquí.",
+      "alergenos": "Contiene almendra.",
+      "imagen": ""
+    },
+    {
       "id": "chispas",
-      "nombre": "Chispas de chocolate",
-      "corto": "Chispas",
+      "nombre": "Las favoritas de Santa",
+      "corto": "Favoritas de Santa",
       "piezas": 10,
       "precio": 165,
       "color": "#7b4a2a",
       "icono": "chispas",
-      "descripcion": "Crujiente por fuera y suave por dentro, con mantequilla dorada, chocolate semiamargo y de leche y un toque de sal kosher.",
-      "imagen": "",
+      "descripcion": "Galletas de chispas de chocolate, crujientes por fuera y suaves por dentro, con mantequilla dorada, chocolate semiamargo y un toque de sal kosher.",
+      "imagen": "img/favoritas.webp",
       "caja": 20
     },
     {
@@ -208,27 +211,8 @@ window.SNL = {
       "precio": 69,
       "color": "#c98b3e",
       "icono": "redonda",
-      "descripcion": "Galleta de canela y azúcar con mantequilla de verdad y cremor tártaro: crujiente por fuera, suave por dentro. También de rompope, sin alcohol.",
-      "imagen": "",
-      "opciones": [
-        {
-          "id": "sabor",
-          "nombre": "Sabor",
-          "defecto": "original",
-          "valores": [
-            {
-              "id": "original",
-              "nombre": "Original de canela",
-              "extra": 0
-            },
-            {
-              "id": "rompope",
-              "nombre": "De rompope (sin alcohol)",
-              "extra": 6
-            }
-          ]
-        }
-      ],
+      "descripcion": "Galleta de canela y azúcar con mantequilla de verdad y cremor tártaro: crujiente por fuera, suave por dentro.",
+      "imagen": "img/snickerdoodle.webp",
       "caja": 20,
       "pieza": 16
     },
@@ -241,7 +225,7 @@ window.SNL = {
       "color": "#4caf50",
       "icono": "redonda",
       "descripcion": "Nuestra crinkle verde de siempre: suave por dentro, cuarteada por fuera y revolcada en azúcar glass.",
-      "imagen": "",
+      "imagen": "img/grinch.webp",
       "caja": 20,
       "pieza": 14
     },
@@ -255,8 +239,8 @@ window.SNL = {
       "lab": true,
       "color": "#e8c547",
       "icono": "thumb",
-      "descripcion": "Galletita de mantequilla con el centro relleno. Rompope y eggnog son caseros y sin alcohol.",
-      "cuidados": "Los rellenos de crema van al refri: disfrútalas en 3 días.",
+      "descripcion": "Galletita de mantequilla, clásica o de chocolate, con el centro relleno de eggnog o de chocolate. El eggnog es casero y sin alcohol.",
+      "cuidados": "Las de eggnog van al refri: disfrútalas en 3 días.",
       "imagen": "",
       "opciones": [
         {
@@ -266,7 +250,7 @@ window.SNL = {
           "valores": [
             {
               "id": "sencilla",
-              "nombre": "Sencilla de mantequilla",
+              "nombre": "Clásica de mantequilla",
               "extra": 0
             },
             {
@@ -279,21 +263,11 @@ window.SNL = {
         {
           "id": "relleno",
           "nombre": "Relleno",
-          "defecto": "rompope",
+          "defecto": "eggnog",
           "valores": [
-            {
-              "id": "rompope",
-              "nombre": "Rompope",
-              "extra": 0
-            },
             {
               "id": "eggnog",
               "nombre": "Eggnog",
-              "extra": 0
-            },
-            {
-              "id": "arroz",
-              "nombre": "Arroz con leche",
               "extra": 0
             },
             {
@@ -304,21 +278,23 @@ window.SNL = {
           ]
         }
       ],
-      "caja": 20
+      "caja": 20,
+      "pieza": 17
     },
     {
       "id": "jalea-ponche",
-      "nombre": "Galletas de jalea de ponche",
-      "corto": "Jalea de ponche",
+      "nombre": "Mermelada de ponche",
+      "corto": "Mermelada de ponche",
       "piezas": 10,
       "precio": 160,
       "etiqueta": "Santa Lab",
       "lab": true,
       "color": "#c2185b",
-      "icono": "linzer",
-      "descripcion": "Galleta de mantequilla con jalea casera de ponche: tejocote, guayaba, manzana, piloncillo y canela del mercado.",
+      "icono": "espiral",
+      "descripcion": "Galleta de mantequilla con mermelada casera de ponche: tejocote, guayaba, manzana, piloncillo y canela.",
       "imagen": "",
-      "caja": 20
+      "caja": 20,
+      "pieza": 21
     },
     {
       "id": "teddy",
@@ -332,7 +308,23 @@ window.SNL = {
       "icono": "oso",
       "descripcion": "Galleta de azúcar con chispas y chocolates de colores, con un osito Teddy Graham arriba decorado con royal icing.",
       "imagen": "",
-      "caja": 20
+      "caja": 20,
+      "pieza": 29
+    },
+    {
+      "id": "snickerdoodle-eggnog",
+      "nombre": "Snickerdoodle de eggnog",
+      "corto": "Snickerdoodle eggnog",
+      "piezas": 6,
+      "precio": 75,
+      "etiqueta": "Santa Lab",
+      "lab": true,
+      "color": "#e3c98f",
+      "icono": "redonda",
+      "descripcion": "Nuestra snickerdoodle con sabor a eggnog: nuez moscada, canela y vainilla, sin alcohol.",
+      "imagen": "",
+      "caja": 20,
+      "pieza": 17
     }
   ]
 };

@@ -524,7 +524,9 @@ function iniciar() {
     (enrosc ? rincon : escena).add(g.gato);
     if (pose === 'jugando') {
       // esfera caída, igual a las del árbol: bola, banda y casquillo, acostada frente a la pata de Nimue
-      const p = productos[2] || productos[0] || { color: '#2f6fd6' };
+      // la esfera de Nimue: el primer color vivo del catálogo (después del primero), para que se vea en la alfombra
+      const vivo = (x) => { const c = new THREE.Color(x.color || '#2f6fd6'); return c.r * 0.3 + c.g * 0.59 + c.b * 0.11 < 0.55; };
+      const p = productos.slice(1).find(vivo) || productos[0] || { color: '#2f6fd6' };
       const k = 1 / (+cfg.escala || 1), ro = 0.15;
       const c = new THREE.Color(p.color || '#2f6fd6');
       const caida = new THREE.Group(), ladeada = new THREE.Group();

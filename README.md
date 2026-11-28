@@ -2,7 +2,7 @@
 
 **En línea:** https://lobby9000.github.io/snl-bakery/
 
-Página estática con el catálogo navideño de Sundae, Nimue & Lana's Bakery. Muestra la sala con el árbol en 3D (cada esfera es una galleta), el catálogo completo con Santa Lab, la caja surtida que arma el cliente, un calendario de entregas y un carrito que arma el pedido y lo abre en WhatsApp. No cobra en línea: los pagos siguen siendo en efectivo o por transferencia, con un anticipo mínimo de 70%.
+Página estática con el catálogo navideño de Sundae, Nimue & Lana's Bakery. Muestra la sala con el árbol en 3D (cada esfera es una galleta), el catálogo completo con Santa Lab, la caja De todo un poco que arma el cliente, el calendario de adviento El Saco de Santa, un calendario de entregas y un carrito que arma el pedido y lo abre en WhatsApp. No cobra en línea: los pagos siguen siendo en efectivo o por transferencia, con un anticipo mínimo de 70%.
 
 ## Qué hay en la carpeta
 
@@ -21,17 +21,20 @@ Página estática con el catálogo navideño de Sundae, Nimue & Lana's Bakery. M
 Todo vive en `catalogo.js`. Cada producto tiene `precio` (en bolsa), `piezas`, `descripcion` y `color` (el color de su esfera en el árbol). Además:
 
 - `caja`: lo que suma si la quieren en caja de regalo. Si no lo tiene, solo se vende en bolsa.
+- `soloCaja: true`: solo se vende en su caja, sin opción de bolsa (como El Saco de Santa). La tarjeta dice "piezas en caja".
 - `opciones`: lo que elige el cliente, como la masa o el relleno de las thumbprint, con lo que suma cada opción (`extra`).
 - `lab: true`: sale en la sección Santa Lab y su esfera en el árbol es una gota con punta dorada.
-- `pieza`: precio por galleta dentro de la caja surtida. La caja surtida tiene `arma` con el mínimo, el máximo y la caja de muestra.
+- `pieza`: precio por galleta dentro de De todo un poco, la caja que arma el cliente. Esa caja tiene `arma` con el mínimo, el máximo y la caja de muestra. Las de Santa Lab también pueden entrar.
+- Los productos pausados en la workstation no salen en el catálogo hasta que los vuelvan a prender.
 
 En `negocio.calendario` están los días para hornear (`minDias`), el último día con entregas (`hasta`), los días llenos (`llenos`), los días sin entregas (`sinEntrega`), los días sin pedidos (`sinPedidos`) y las excepciones (por ejemplo, entregar el 23 con pedidos hasta el 21). `negocio.anticipoMin` es el porcentaje mínimo para apartar. El calendario usa la hora de la Ciudad de México.
 
 Para poner la foto o el cartel de una galleta:
 
-1. Expórtalo en vertical 4:5, por ejemplo 1080 × 1350 px, en `.jpg` o `.webp` y de menos de 300 KB.
-2. Guárdalo en `img/` con un nombre sin espacios ni acentos, como `img/jengibre-royal.jpg`.
-3. En `catalogo.js`, escribe la ruta en el campo `imagen` de ese producto: `imagen: "img/jengibre-royal.jpg"`.
+1. Si es una foto completa, expórtala en vertical 4:5, por ejemplo 1080 × 1350 px, en `.jpg` y de menos de 300 KB.
+2. Si es la galleta recortada sobre fondo transparente, guárdala en `.webp` o `.png`: la página la centra sobre el fondo crema con una sombra suave. Así están las de jengibre, danesas, linzer, favoritas, grinch y snickerdoodle.
+3. Guárdala en `img/` con un nombre sin espacios ni acentos, como `img/jengibre-royal.webp`.
+4. En `catalogo.js`, escribe la ruta en el campo `imagen` de ese producto: `imagen: "img/jengibre-royal.webp"`.
 
 Mientras `imagen` esté vacío, la página dibuja una etiqueta provisional con el color de la galleta.
 

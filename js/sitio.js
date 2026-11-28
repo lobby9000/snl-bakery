@@ -125,7 +125,9 @@
     chispas: '<circle cx="50" cy="52" r="27" fill="#fbf3e2"/><g fill="VAR"><circle cx="40" cy="42" r="3.4"/><circle cx="58" cy="40" r="3"/><circle cx="50" cy="54" r="3.6"/><circle cx="38" cy="60" r="3"/><circle cx="62" cy="58" r="3.4"/><circle cx="52" cy="68" r="2.8"/></g>',
     caja: '<rect x="25" y="44" width="50" height="36" rx="3" fill="#fbf3e2"/><rect x="21" y="34" width="58" height="12" rx="3" fill="#fbf3e2"/><rect x="46" y="34" width="8" height="46" fill="VAR"/><path d="M50 34c-8-12-20-6-12 0zM50 34c8-12 20-6 12 0z" fill="VAR"/>',
     thumb: '<circle cx="50" cy="52" r="27" fill="#fbf3e2"/><circle cx="50" cy="52" r="12" fill="VAR"/><circle cx="46" cy="48" r="3.4" fill="#ffffff" opacity=".4"/><g fill="#e9d9b8"><circle cx="34" cy="40" r="1.6"/><circle cx="66" cy="44" r="1.6"/><circle cx="62" cy="68" r="1.6"/><circle cx="35" cy="64" r="1.6"/></g>',
-    oso: '<g fill="#fbf3e2"><circle cx="33" cy="36" r="9"/><circle cx="67" cy="36" r="9"/><circle cx="50" cy="55" r="23"/></g><g fill="VAR"><circle cx="33" cy="36" r="4.4"/><circle cx="67" cy="36" r="4.4"/><circle cx="42" cy="51" r="2.6"/><circle cx="58" cy="51" r="2.6"/><ellipse cx="50" cy="61" rx="4" ry="3"/></g><ellipse cx="50" cy="64" rx="9.5" ry="7.5" fill="VAR" opacity=".22"/>'
+    oso: '<g fill="#fbf3e2"><circle cx="33" cy="36" r="9"/><circle cx="67" cy="36" r="9"/><circle cx="50" cy="55" r="23"/></g><g fill="VAR"><circle cx="33" cy="36" r="4.4"/><circle cx="67" cy="36" r="4.4"/><circle cx="42" cy="51" r="2.6"/><circle cx="58" cy="51" r="2.6"/><ellipse cx="50" cy="61" rx="4" ry="3"/></g><ellipse cx="50" cy="64" rx="9.5" ry="7.5" fill="VAR" opacity=".22"/>',
+    espiral: '<circle cx="50" cy="52" r="27" fill="#fbf3e2"/><path d="M53 53L53 54L53 54L52 55L52 56L51 57L50 57L48 58L47 57L46 57L44 56L43 55L42 53L42 52L41 50L42 48L43 46L44 44L46 42L48 41L50 41L53 41L55 41L58 42L60 44L62 46L64 49L64 52L64 55L64 58L62 62L60 64L58 67L54 68L50 69L47 69L43 69L39 67L36 65L33 61L31 57L30 53L29 48L30 44L32 39" fill="none" stroke="VAR" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>',
+    saco: '<path d="M30 50c-7 11-9 23-4 30 6 6 42 6 48 0 5-7 3-19-4-30-6-5-34-5-40 0z" fill="#fbf3e2"/><path d="M40 46c-2-6 0-11 10-11s12 5 10 11" fill="#fbf3e2"/><path d="M37 47c7 3 19 3 26 0" fill="none" stroke="VAR" stroke-width="3.4" stroke-linecap="round"/><path d="M50 47l-9 10M50 47l9 10" stroke="VAR" stroke-width="3" stroke-linecap="round"/><rect x="43" y="62" width="14" height="11" rx="1.6" fill="VAR"/><rect x="48.6" y="62" width="2.8" height="11" fill="#fbf3e2"/><rect x="43" y="66.2" width="14" height="2.6" fill="#fbf3e2"/>',
   };
   const luz = (hex) => { const n = parseInt((hex || '#000').slice(1), 16); return (((n >> 16) & 255) * 0.299 + ((n >> 8) & 255) * 0.587 + (n & 255) * 0.114) / 255; };
   const etiqueta = (p) => {
@@ -188,6 +190,7 @@
     const foto = nodo('div', { class: 'foto' });
     if (p.imagen) {
       const img = nodo('img', { src: p.imagen, alt: p.nombre, loading: 'lazy' });
+      if (/\.(webp|png)$/i.test(p.imagen)) img.classList.add('recorte'); // foto recortada sobre fondo transparente
       img.onerror = () => { foto.innerHTML = etiqueta(p); };
       foto.append(img);
     } else foto.innerHTML = etiqueta(p);
@@ -213,7 +216,7 @@
         boton.textContent = ok ? 'Agregar caja · ' + dinero(pr) : n < p.arma.min ? 'Faltan ' + (p.arma.min - n) + ' galletas' : 'Máximo ' + p.arma.max + ' galletas';
         $$('[data-cuenta]', art).forEach((e) => { e.textContent = 'Llevas ' + n + ' de ' + p.arma.min + ' a ' + p.arma.max + ' galletas'; });
       } else {
-        meta.querySelector('.pz').textContent = p.piezas + ' piezas ·';
+        meta.querySelector('.pz').textContent = p.piezas + (p.soloCaja ? ' piezas en caja ·' : ' piezas ·');
         precio.textContent = dinero(pr);
         boton.textContent = 'Agregar · ' + dinero(pr * sel.n);
         $$('output.n', art).forEach((o) => { o.textContent = sel.n; });

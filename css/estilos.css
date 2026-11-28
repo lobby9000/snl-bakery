@@ -92,6 +92,7 @@ h2 { font-size: clamp(30px, 4vw, 44px); font-weight: 800; color: var(--verde); }
 .tarjeta.brilla { box-shadow: 0 0 0 4px var(--c), var(--sombra); transform: translateY(-3px); }
 .foto { position: relative; aspect-ratio: 4 / 5; background: var(--crema2); }
 .foto img, .foto svg { width: 100%; height: 100%; object-fit: cover; }
+.foto img.recorte { position: absolute; inset: 0; object-fit: contain; padding: 9% 7%; filter: drop-shadow(0 6px 8px rgba(43, 29, 20, .16)); }
 .badge { position: absolute; top: 12px; left: 12px; padding: 4px 10px; border-radius: 999px; background: var(--vino); color: var(--crema); font-size: 13px; font-weight: 600; border: 1px solid var(--oro); }
 .badge.pedido { background: var(--tinta2); }
 .cuerpo { display: flex; flex-direction: column; gap: 8px; padding: 16px 18px 18px; flex: 1; }
