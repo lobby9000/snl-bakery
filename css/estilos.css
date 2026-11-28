@@ -255,6 +255,7 @@ body.con-modal { overflow: hidden; }
   .lista { gap: 14px; }
   .tarjeta { display: grid; grid-template-columns: 38% 1fr; align-items: start; background: linear-gradient(90deg, var(--crema2) 38%, var(--papel) 38%); }
   .foto { align-self: start; }
+  .tarjeta:not(.ancha) .foto.con-fondo { align-self: stretch; aspect-ratio: auto; } /* el fondo del póster llega hasta abajo */
   .foto .prox { display: none; }
   .badge { top: 8px; left: 8px; padding: 3px 8px; font-size: 12px; }
   .cuerpo { padding: 12px 14px 14px; gap: 6px; min-height: 100%; }

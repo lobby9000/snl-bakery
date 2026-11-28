@@ -218,7 +218,7 @@ window.SNL = {
       "icono": "redonda",
       "descripcion": "Galleta de canela y azúcar con mantequilla de verdad y cremor tártaro: crujiente por fuera, suave por dentro.",
       "imagen": "img/snickerdoodle.webp",
-      "fondo": "img/fondos/bola.jpg",
+      "fondo": "img/fondos/ladrillos.jpg",
       "caja": 20,
       "pieza": 16
     },
