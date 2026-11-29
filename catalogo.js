@@ -1,7 +1,7 @@
 /*
   Catálogo de SNL's Bakery.
   Aquí se cambian precios, textos, fotos y datos de contacto. La página se arma sola con esto.
-  Generado desde la workstation el sábado, 28 de noviembre.
+  Generado desde la workstation el domingo, 29 de noviembre.
 
   imagen:     ruta de la foto o poster (por ejemplo "img/jengibre-royal.jpg"). Si se deja vacía,
               la página dibuja una etiqueta provisional con el color de la galleta.
@@ -106,7 +106,7 @@ window.SNL = {
       "nombre": "Muñecos de jengibre con royal icing",
       "corto": "Muñecos de jengibre",
       "piezas": 12,
-      "precio": 180,
+      "precio": 160,
       "etiqueta": "Artesanal",
       "color": "#c62828",
       "icono": "hombre",
@@ -136,7 +136,7 @@ window.SNL = {
       "nombre": "Danesas",
       "corto": "Danesas",
       "piezas": 20,
-      "precio": 170,
+      "precio": 150,
       "color": "#f2e4c4",
       "icono": "redonda",
       "descripcion": "Galleta suave hecha con mantequilla de verdad, terminada con chocolate semiamargo o un toque de azúcar glas.",
@@ -205,8 +205,7 @@ window.SNL = {
       "icono": "chispas",
       "descripcion": "Galletas de chispas de chocolate, crujientes por fuera y suaves por dentro, con mantequilla dorada, chocolate semiamargo y un toque de sal kosher.",
       "imagen": "img/favoritas.webp",
-      "fondo": "img/fondos/galletitas.jpg",
-      "caja": 20
+      "fondo": "img/fondos/galletitas.jpg"
     },
     {
       "id": "snickerdoodle",
@@ -232,9 +231,7 @@ window.SNL = {
       "icono": "redonda",
       "descripcion": "Nuestra crinkle verde de siempre: suave por dentro, cuarteada por fuera y revolcada en azúcar glass.",
       "imagen": "img/grinch.webp",
-      "fondo": "img/fondos/crinkle.jpg",
-      "caja": 20,
-      "pieza": 14
+      "fondo": "img/fondos/crinkle.jpg"
     },
     {
       "id": "thumbprint",
