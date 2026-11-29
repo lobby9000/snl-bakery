@@ -314,7 +314,7 @@ window.SNL = {
       "color": "#8d5a3b",
       "icono": "oso",
       "descripcion": "Galleta de azúcar con chispas y chocolates de colores, con un osito Teddy Graham arriba decorado con royal icing.",
-      "imagen": "",
+      "imagen": "img/teddy.jpg",
       "caja": 20,
       "pieza": 29
     },
@@ -344,7 +344,7 @@ window.SNL = {
       "color": "#6b3a26",
       "icono": "malvavisco",
       "descripcion": "Galleta suave de chocolate con canela y chocolate Abuelita, revolcada en azúcar con canela y con mini malvaviscos encima, como una taza de chocolate caliente.",
-      "imagen": "",
+      "imagen": "img/abuelita.jpg",
       "caja": 20,
       "pieza": 32
     }
