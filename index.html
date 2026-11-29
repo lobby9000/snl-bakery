@@ -11,6 +11,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Logo de SNL's Bakery">
+<meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#1d3a2a">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,7 +23,7 @@
 <body>
 <header class="barra">
   <a class="marca" href="#inicio" aria-label="SNL's Bakery, inicio">
-    <img class="logo-barra" src="img/logo-chico.svg" alt="" width="44" height="54">
+    <picture><source srcset="img/logo-chico-oscuro.svg" media="(prefers-color-scheme: dark)"><img class="logo-barra" src="img/logo-chico.svg" alt="" width="44" height="54"></picture>
     <span><b data-n="nombre">SNL's Bakery</b><small data-n="nombreLargo">Sundae, Nimue &amp; Lana's Bakery</small></span>
   </a>
   <nav class="nav" aria-label="Secciones">
@@ -39,7 +40,7 @@
     <div class="escena" id="escena" role="img" aria-label="Un árbol de Navidad low poly junto a la chimenea: de sus ramas cuelgan galletas, un tren de juguete le da vueltas y tres gatos descansan alrededor."></div>
     <div class="hero-texto">
       <div class="hero-cabeza">
-        <img class="logo-hero" src="img/logo.svg" alt="SNL's Bakery" width="128" height="158">
+        <picture><source srcset="img/logo-oscuro.svg" media="(prefers-color-scheme: dark)"><img class="logo-hero" src="img/logo.svg" alt="SNL's Bakery" width="128" height="158"></picture>
         <div class="hero-titulo">
           <p class="firma" data-n="firma">Las favoritas de Santa</p>
           <h1 data-n="lema">Galletas navideñas hechas en casa</h1>
@@ -129,8 +130,8 @@
 </footer>
 
 <div class="carrito" id="carrito" hidden>
-  <p><b id="carrito-cajas">0 productos</b> · <span id="carrito-total">$0</span></p>
-  <button class="btn btn-wa" id="carrito-abrir" type="button">Ver mi pedido</button>
+  <p class="carrito-txt"><b id="carrito-cajas">0 productos</b><span class="punto" aria-hidden="true"> · </span><span id="carrito-total">$0</span></p>
+  <button class="btn btn-pedido" id="carrito-abrir" type="button">Ver mi pedido</button>
 </div>
 
 <div class="modal" id="modal" hidden>

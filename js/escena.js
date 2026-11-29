@@ -931,10 +931,11 @@ function iniciar() {
       b.textContent = d.nombre;
       tip.append(b, ' ' + ({ echada: 'cuidando el tren', jugando: 'jugando con una galleta', dormida: 'dormida junto a la chimenea', camaron: 'dormida junto a la chimenea' }[d.pose] || ''));
     }
-    const rh = hero.getBoundingClientRect();
-    tip.style.left = Math.min(Math.max(ev.clientX - rh.left, 90), rh.width - 90) + 'px';
-    tip.style.top = Math.max(ev.clientY - rh.top, 60) + 'px';
     tip.hidden = false;
+    // se mide ya con su texto para que quede completo dentro de la pantalla
+    const rh = hero.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight, m = 8;
+    tip.style.left = Math.min(Math.max(ev.clientX - rh.left, w / 2 + m), rh.width - w / 2 - m) + 'px';
+    tip.style.top = Math.max(ev.clientY - rh.top, h + 14 + m) + 'px';
   }
   lienzo.addEventListener('pointerdown', (ev) => { arrastre = { x: ev.clientX, y: ev.clientY, az: azObj, movio: false }; });
   lienzo.addEventListener('pointermove', (ev) => {
